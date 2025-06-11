@@ -1,28 +1,78 @@
-<div class="content-container">
-  <div class="tableFixedHead" style="height: 700px">
-    <table class="table table-bordered table-striped">
-      <thead>
-        <tr>
-          <th>Manufacturer</th>
-          <th>Reactor Type</th>
-          <th>Serial Number</th>
-          <th>Location Description</th>
-          <th><button (click)="getReactors()" class="fa fa-refresh fa-2x" style="background-color: transparent; border: transparent"></button></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let reactor of reactors">
-          <td>{{ reactor.manufacturer }}</td>
-          <td>{{ reactor.type }}</td>
-          <td>{{ reactor.serialNumber }}</td>
-          <td>{{ reactor.locationDescription }}</td>
-          <td>
-            <button (click)="showReactorEditDialog(reactor)" class="fa fa-edit fa-2x" style="background-color: transparent; border: transparent"></button>
-            <button (click)="deleteReactor(reactor)" class="fa fa-trash fa-2x" style="background-color: transparent; border: transparent"></button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
+<div class="table-container mat-elevation-z8"> 
 
+  <table mat-table [dataSource]="reactors" class="mat-elevation-z8" style="height: 400px; overflow-y: auto;">
+
+
+    <!-- Manufacturer Column -->
+
+    <ng-container matColumnDef="manufacturer">
+
+      <th mat-header-cell *matHeaderCellDef> Manufacturer </th>
+
+      <td mat-cell *matCellDef="let reactor"> {{reactor.manufacturer}} </td>
+
+    </ng-container>
+
+  
+
+    <!-- Type Column -->
+
+    <ng-container matColumnDef="type">
+
+      <th mat-header-cell *matHeaderCellDef> Reactor Type </th>
+
+      <td mat-cell *matCellDef="let reactor"> {{reactor.type}} </td>
+
+    </ng-container>
+
+  
+
+    <!-- Serial Number Column -->
+
+    <ng-container matColumnDef="serialNumber">
+
+      <th mat-header-cell *matHeaderCellDef> Serial Number </th>
+
+      <td mat-cell *matCellDef="let reactor"> {{reactor.serialNumber}} </td>
+
+    </ng-container>
+
+
+
+    <!-- Location Description Column -->
+
+    <ng-container matColumnDef="locationDescription">
+
+      <th mat-header-cell *matHeaderCellDef> Location Description </th>
+
+      <td mat-cell *matCellDef="let reactor"> {{ reactor.locationDescription}} </td>
+
+    </ng-container>
+
+
+
+    <!-- buttons Column -->
+
+    <ng-container matColumnDef="actions">
+
+      <th mat-header-cell *matHeaderCellDef>
+        <button (click)="showReactorCreateDialog()" class="bi bi-plus-lg" style="background-color: transparent; border: transparent"></button>
+        <button (click)="getReactors()" class="bi bi-repeat" style="background-color: transparent; border: transparent"></button>
+      </th>
+
+      <td mat-cell *matCellDef="let reactor">
+          <button (click)="showReactorEditDialog(reactor)" class="bi bi-pencil" style="background-color: transparent; border: transparent"></button>
+          <button (click)="deleteReactor(reactor)" class="bi bi-trash" style="background-color: transparent; border: transparent"></button>
+        </td>
+
+    </ng-container>
+
+
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+  </table>
+
+</div>

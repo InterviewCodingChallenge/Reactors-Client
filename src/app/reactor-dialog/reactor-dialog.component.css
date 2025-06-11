@@ -1,0 +1,8 @@
+.dialog-container {
+  padding: 10%;
+}
+
+.dialog-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+}

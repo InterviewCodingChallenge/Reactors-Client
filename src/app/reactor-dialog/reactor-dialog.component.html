@@ -1,54 +1,60 @@
-<div class="container">
-    <div>
+<div class="dialog-container">
+    <div class="dialog-content">
       <div class="col-lg-12">
           <div class="row">
-              <label for="reactorId" class="col-lg-3 control-label">Reactor Id</label>
-              <div class="col-lg-9">
-                  <input id="reactorId" size=50 value={{reactor.id}}>
+            <div>
+                <label for="reactorType" class="col-lg-12 form-label">Reactor Type</label> 
+            </div>
+            <div class="col-lg-12">
+                <input id="reactorType" size=50% name="reactorType" [(ngModel)]="reactor.type">
+            </div>
+          </div>
+          <div class="row">
+            <div>
+                <label for="reactorManufacturer" class="col col-lg-12 form-label">Manufacturer</label> 
+            </div>
+              <div class="col-lg-12">
+                <input id="reactorManufacturer" size=50% name="reactor.manufacturer" [(ngModel)]="reactor.manufacturer">
               </div>
           </div>
           <div class="row">
-              <label for="reactorType" class="col-lg-3 control-label">Reactor Type</label>
-              <div class="col-lg-9">
-                  <input id="reactorType" size=50 value={{reactor.type}}>
+            <div>
+                <label for="reactorSerialNumber" class="col-lg-12 form-label">Serial Number</label>
+            </div>
+              <div class="col-lg-12">
+                <input id="reactorSerialNumber" size=50% name="reactor.serialNumber" [(ngModel)]="reactor.serialNumber">
               </div>
           </div>
           <div class="row">
-              <label for="reactorManufacturer" class="col col-lg-3 control-label">Manufacturer</label>
-              <div class="col-lg-9">
-                  <input id="reactorManufacturer" size=50 value={{reactor.manufacturer}}>
+            <div>
+                <label for="reactorDescription" class="col-lg-12 form-label">Description</label>
+            </div>
+            <div class="col-lg-12">
+                <textarea id="reactorDescription" rows="3" cols="50" name="reactor.description" [(ngModel)]="reactor.description"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="reactorFacilityCode" class="col-lg-12 form-label">Facility Code</label>
+            </div>
+              <div class="col-lg-12">
+                  <input id="reactorFacilityCode" size=50% name="reactor.facilityCode" [(ngModel)]="reactor.facilityCode">
               </div>
           </div>
           <div class="row">
-              <label for="reactorSerialNumber" class="col-lg-3 control-label">Serial Number</label>
-              <div class="col-lg-9">
-                  <input id="reactorSerialNumber" size=50 value={{reactor.serialNumber}}>
-              </div>
+            <div>
+               <label for="reactorLocationDescription" class="col-lg-12 form-label">Location Description</label>
+            </div>
+            <div class="col-lg-12">
+                  <textarea id="reactorLocationDescription" rows="3" cols=" 50" name="reactor.locationDescription" [(ngModel)]="reactor.locationDescription"></textarea>
+            </div>
           </div>
-          <div class="row">
-              <label for="reactorDescription" class="col-lg-3 control-label">Description</label>
-              <div class="col-lg-9">
-                  <textarea id="reactorDescription" rows="3" cols="50" value={{reactor.description}}></textarea>
-              </div>
-          </div>
-          <div class="row">
-              <label for="reactorFacilityCode" class="col-lg-3 control-label">Facility Code</label>
-              <div class="col-lg-9">
-                  <input id="reactorFacilityCode" size=50 value={{reactor.facilityCode}}>
-              </div>
-          </div>
-          <div class="row">
-              <label for="reactorLocationDescription" class="col-lg-3 control-label">Location Description</label>
-              <div class="col-lg-9">
-                  <textarea id="reactorLocationDescription" rows="3" cols="50" value={{reactor.locationDescription}}></textarea>
-              </div>
-          </div>
-          <div class="row">
-              <div class="col-lg-4">
-                  <button class="btn btn-primary" type="button" (click)="closeDialog()">Close</button>
-                </div>
-          </div>
-      </div>
-    </div>
-  </div>
 
+    </div>
+    <div class="row">
+        <div class="col-lg-12" style="text-align: right;">
+            <button class="btn btn-secondary" type="button" style="margin-right: 5px;" (click)="cancelDialog()">Cancel</button>
+            <button class="btn btn-primary" type="button" style="margin-right: 5px;"(click)="saveDialog(reactor)">Save</button>
+        </div>
+    </div>
+</div>
