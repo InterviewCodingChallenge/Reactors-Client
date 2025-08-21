@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  reactorServiceHost: 'http://reactors-server.interviewcodingchallenges.net/reactor'
+  reactorServiceHost: 'http://reactors-server.interviewcodingchallenge.net/api/v1/reactor'
 };
 
 /*
